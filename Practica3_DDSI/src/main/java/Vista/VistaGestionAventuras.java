@@ -25,10 +25,28 @@ public class VistaGestionAventuras extends javax.swing.JPanel {
         jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTableAventuras = new javax.swing.JTable();
+        jButtonNuevaAventura = new javax.swing.JButton();
+        jButtonBajaAventura = new javax.swing.JButton();
+        jButtonModificarAventura = new javax.swing.JButton();
+        jButtonGestionTurnos = new javax.swing.JButton();
 
         jLabel1.setText("Gestion Aventuras");
 
         jScrollPane1.setViewportView(jTableAventuras);
+
+        jButtonNuevaAventura.setText("Nuevo");
+        jButtonNuevaAventura.setActionCommand("NuevaAventura");
+        jButtonNuevaAventura.addActionListener(this::jButtonNuevaAventuraActionPerformed);
+
+        jButtonBajaAventura.setText("Baja");
+        jButtonBajaAventura.setActionCommand("BajaAventura");
+        jButtonBajaAventura.addActionListener(this::jButtonBajaAventuraActionPerformed);
+
+        jButtonModificarAventura.setText("Modificar");
+        jButtonModificarAventura.setActionCommand("ModificarAventura");
+
+        jButtonGestionTurnos.setText("Gestión de turnos");
+        jButtonGestionTurnos.setActionCommand("GestionTurnos");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -37,9 +55,18 @@ public class VistaGestionAventuras extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel1)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 960, Short.MAX_VALUE))
-                .addContainerGap())
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addComponent(jButtonNuevaAventura)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jButtonBajaAventura)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jButtonModificarAventura)
+                        .addGap(18, 18, 18)
+                        .addComponent(jButtonGestionTurnos))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 416, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel1))
+                .addContainerGap(550, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -47,13 +74,31 @@ public class VistaGestionAventuras extends javax.swing.JPanel {
                 .addGap(22, 22, 22)
                 .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 480, Short.MAX_VALUE)
-                .addContainerGap())
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 237, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButtonNuevaAventura)
+                    .addComponent(jButtonBajaAventura)
+                    .addComponent(jButtonModificarAventura)
+                    .addComponent(jButtonGestionTurnos))
+                .addContainerGap(220, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jButtonNuevaAventuraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonNuevaAventuraActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButtonNuevaAventuraActionPerformed
+
+    private void jButtonBajaAventuraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonBajaAventuraActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButtonBajaAventuraActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    public javax.swing.JButton jButtonBajaAventura;
+    public javax.swing.JButton jButtonGestionTurnos;
+    public javax.swing.JButton jButtonModificarAventura;
+    public javax.swing.JButton jButtonNuevaAventura;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     public javax.swing.JTable jTableAventuras;

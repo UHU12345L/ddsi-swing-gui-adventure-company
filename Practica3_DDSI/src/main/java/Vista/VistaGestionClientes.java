@@ -25,10 +25,24 @@ public class VistaGestionClientes extends javax.swing.JPanel {
         jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTableClientes = new javax.swing.JTable();
+        jButtonNuevoCliente = new javax.swing.JButton();
+        jButtonBajaCliente = new javax.swing.JButton();
+        jButtonModificarCliente = new javax.swing.JButton();
 
         jLabel1.setText("Gestion Clientes");
 
         jScrollPane1.setViewportView(jTableClientes);
+
+        jButtonNuevoCliente.setText("Nuevo");
+        jButtonNuevoCliente.setActionCommand("NuevoCliente");
+        jButtonNuevoCliente.addActionListener(this::jButtonNuevoClienteActionPerformed);
+
+        jButtonBajaCliente.setText("Baja");
+        jButtonBajaCliente.setActionCommand("BajaCliente");
+        jButtonBajaCliente.addActionListener(this::jButtonBajaClienteActionPerformed);
+
+        jButtonModificarCliente.setText("Modificar");
+        jButtonModificarCliente.setActionCommand("ModificarCliente");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -37,9 +51,16 @@ public class VistaGestionClientes extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addComponent(jButtonNuevoCliente)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jButtonBajaCliente)
+                        .addGap(12, 12, 12)
+                        .addComponent(jButtonModificarCliente))
                     .addComponent(jLabel1)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 960, Short.MAX_VALUE))
-                .addContainerGap())
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 748, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(218, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -47,13 +68,29 @@ public class VistaGestionClientes extends javax.swing.JPanel {
                 .addGap(22, 22, 22)
                 .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 480, Short.MAX_VALUE)
-                .addContainerGap())
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 266, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButtonBajaCliente)
+                    .addComponent(jButtonNuevoCliente)
+                    .addComponent(jButtonModificarCliente))
+                .addContainerGap(191, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jButtonNuevoClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonNuevoClienteActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButtonNuevoClienteActionPerformed
+
+    private void jButtonBajaClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonBajaClienteActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButtonBajaClienteActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    public javax.swing.JButton jButtonBajaCliente;
+    public javax.swing.JButton jButtonModificarCliente;
+    public javax.swing.JButton jButtonNuevoCliente;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     public javax.swing.JTable jTableClientes;

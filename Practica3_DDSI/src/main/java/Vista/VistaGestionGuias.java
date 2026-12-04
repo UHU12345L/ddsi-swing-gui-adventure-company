@@ -25,10 +25,24 @@ public class VistaGestionGuias extends javax.swing.JPanel {
         jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTableGuias = new javax.swing.JTable();
+        jButtonNuevoGuia = new javax.swing.JButton();
+        jButtonBajaGuia = new javax.swing.JButton();
+        jButtonModificarGuia = new javax.swing.JButton();
 
         jLabel1.setText("Gestion guias");
 
         jScrollPane1.setViewportView(jTableGuias);
+
+        jButtonNuevoGuia.setText("Nuevo");
+        jButtonNuevoGuia.setActionCommand("NuevoGuia");
+        jButtonNuevoGuia.addActionListener(this::jButtonNuevoGuiaActionPerformed);
+
+        jButtonBajaGuia.setText("Baja");
+        jButtonBajaGuia.setActionCommand("BajaGuia");
+        jButtonBajaGuia.addActionListener(this::jButtonBajaGuiaActionPerformed);
+
+        jButtonModificarGuia.setText("Modificar");
+        jButtonModificarGuia.setActionCommand("ModificarGuia");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -38,22 +52,47 @@ public class VistaGestionGuias extends javax.swing.JPanel {
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel1)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 960, Short.MAX_VALUE))
-                .addContainerGap())
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 644, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jButtonNuevoGuia)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(jButtonBajaGuia)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(jButtonModificarGuia)))))
+                .addContainerGap(316, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(22, 22, 22)
                 .addComponent(jLabel1)
+                .addGap(12, 12, 12)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 153, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 480, Short.MAX_VALUE)
-                .addContainerGap())
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButtonNuevoGuia)
+                    .addComponent(jButtonBajaGuia)
+                    .addComponent(jButtonModificarGuia))
+                .addContainerGap(298, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jButtonNuevoGuiaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonNuevoGuiaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButtonNuevoGuiaActionPerformed
+
+    private void jButtonBajaGuiaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonBajaGuiaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButtonBajaGuiaActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    public javax.swing.JButton jButtonBajaGuia;
+    public javax.swing.JButton jButtonModificarGuia;
+    public javax.swing.JButton jButtonNuevoGuia;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     public javax.swing.JTable jTableGuias;
