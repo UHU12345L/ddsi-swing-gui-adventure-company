@@ -33,4 +33,19 @@ public class ClienteDAO {
     public List<Cliente> listaClientes(Session sesion){
         return sesion.createNamedQuery("Cliente.findAll", Cliente.class).getResultList();
     }
+    
+    //busca un cliente por su id
+    public Cliente buscaClientePorId(Session sesion, String idCliente){
+        return sesion.find(Cliente.class, idCliente);
+    }
+    //existe el email en otro cliente (al modificar, el propio cliente no cuenta)
+    public boolean existeEmailOtroCliente(Session sesion, String email, String idCliente){
+        List<Cliente> clientes=sesion.createQuery("SELECT c FROM Cliente c WHERE c.email = :email AND c.idCliente <> :idCliente", Cliente.class)
+                .setParameter("email", email).setParameter("idCliente", idCliente).getResultList();
+        return !clientes.isEmpty();
+    }
+    //elimina un cliente (tiene que estar cargado en la sesion)
+    public void eliminaCliente(Session sesion, Cliente cliente){
+        sesion.remove(cliente);
+    }
 }

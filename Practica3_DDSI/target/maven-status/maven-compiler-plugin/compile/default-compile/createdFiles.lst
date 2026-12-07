@@ -5,6 +5,7 @@ Vista\VistaCliente.class
 Vista\GestionTablasGuia.class
 Vista\VistaConexion.class
 Controlador\ControladorPrincipal$1.class
+Vista\VistaTurnos.class
 Controlador\ControladorGuia.class
 Modelo\Cliente.class
 Vista\GestionTablasCliente.class
@@ -17,6 +18,7 @@ Modelo\Aventura.class
 Modelo\AventuraDAO.class
 Vista\VistaGestionClientes.class
 Vista\VistaMensajes.class
+Vista\GestionTablasTurno$1.class
 Modelo\GuiaDAO.class
 Controlador\ControladorAventura.class
 Modelo\ClienteDAO.class
@@ -24,11 +26,16 @@ Modelo\Guia.class
 Vista\VistaGestionAventuras.class
 Vista\VistaGuia.class
 Config\HibernateUtil.class
+Controlador\ConversorFechas.class
 Aplicacion\Pr3_2627.class
 Vista\GestionTablasAventura.class
+Vista\VistaCRUDAventura.class
 Vista\VistaPrincipal.class
+Vista\VistaCRUDCliente.class
+Vista\VistaCRUDGuia.class
 Vista\VistaInicio.class
 Controlador\ControladorPrincipal.class
+Vista\GestionTablasTurno.class
 Controlador\ControladorCliente.class
 Modelo\Turno.class
 Vista\VistaTurno.class

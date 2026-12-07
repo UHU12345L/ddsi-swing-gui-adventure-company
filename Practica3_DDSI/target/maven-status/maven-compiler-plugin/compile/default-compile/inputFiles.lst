@@ -6,6 +6,7 @@ C:\Users\Usuario\Desktop\DDSI\Práctica3_DDSI\Practica3_DDSI\src\main\java\Contr
 C:\Users\Usuario\Desktop\DDSI\Práctica3_DDSI\Practica3_DDSI\src\main\java\Controlador\ControladorGuia.java
 C:\Users\Usuario\Desktop\DDSI\Práctica3_DDSI\Practica3_DDSI\src\main\java\Controlador\ControladorPrincipal.java
 C:\Users\Usuario\Desktop\DDSI\Práctica3_DDSI\Practica3_DDSI\src\main\java\Controlador\ControladorTurno.java
+C:\Users\Usuario\Desktop\DDSI\Práctica3_DDSI\Practica3_DDSI\src\main\java\Controlador\ConversorFechas.java
 C:\Users\Usuario\Desktop\DDSI\Práctica3_DDSI\Practica3_DDSI\src\main\java\Modelo\Aventura.java
 C:\Users\Usuario\Desktop\DDSI\Práctica3_DDSI\Practica3_DDSI\src\main\java\Modelo\AventuraDAO.java
 C:\Users\Usuario\Desktop\DDSI\Práctica3_DDSI\Practica3_DDSI\src\main\java\Modelo\Cliente.java
@@ -18,8 +19,12 @@ C:\Users\Usuario\Desktop\DDSI\Práctica3_DDSI\Practica3_DDSI\src\main\java\Model
 C:\Users\Usuario\Desktop\DDSI\Práctica3_DDSI\Practica3_DDSI\src\main\java\Vista\GestionTablasAventura.java
 C:\Users\Usuario\Desktop\DDSI\Práctica3_DDSI\Practica3_DDSI\src\main\java\Vista\GestionTablasCliente.java
 C:\Users\Usuario\Desktop\DDSI\Práctica3_DDSI\Practica3_DDSI\src\main\java\Vista\GestionTablasGuia.java
+C:\Users\Usuario\Desktop\DDSI\Práctica3_DDSI\Practica3_DDSI\src\main\java\Vista\GestionTablasTurno.java
 C:\Users\Usuario\Desktop\DDSI\Práctica3_DDSI\Practica3_DDSI\src\main\java\Vista\VistaCliente.java
 C:\Users\Usuario\Desktop\DDSI\Práctica3_DDSI\Practica3_DDSI\src\main\java\Vista\VistaConexion.java
+C:\Users\Usuario\Desktop\DDSI\Práctica3_DDSI\Practica3_DDSI\src\main\java\Vista\VistaCRUDAventura.java
+C:\Users\Usuario\Desktop\DDSI\Práctica3_DDSI\Practica3_DDSI\src\main\java\Vista\VistaCRUDCliente.java
+C:\Users\Usuario\Desktop\DDSI\Práctica3_DDSI\Practica3_DDSI\src\main\java\Vista\VistaCRUDGuia.java
 C:\Users\Usuario\Desktop\DDSI\Práctica3_DDSI\Practica3_DDSI\src\main\java\Vista\VistaGestionAventuras.java
 C:\Users\Usuario\Desktop\DDSI\Práctica3_DDSI\Practica3_DDSI\src\main\java\Vista\VistaGestionClientes.java
 C:\Users\Usuario\Desktop\DDSI\Práctica3_DDSI\Practica3_DDSI\src\main\java\Vista\VistaGestionGuias.java
@@ -28,3 +33,4 @@ C:\Users\Usuario\Desktop\DDSI\Práctica3_DDSI\Practica3_DDSI\src\main\java\Vista
 C:\Users\Usuario\Desktop\DDSI\Práctica3_DDSI\Practica3_DDSI\src\main\java\Vista\VistaMensajes.java
 C:\Users\Usuario\Desktop\DDSI\Práctica3_DDSI\Practica3_DDSI\src\main\java\Vista\VistaPrincipal.java
 C:\Users\Usuario\Desktop\DDSI\Práctica3_DDSI\Practica3_DDSI\src\main\java\Vista\VistaTurno.java
+C:\Users\Usuario\Desktop\DDSI\Práctica3_DDSI\Practica3_DDSI\src\main\java\Vista\VistaTurnos.java
