@@ -34,10 +34,10 @@
                                   <Component id="jLabelUsuario" alignment="0" min="-2" pref="56" max="-2" attributes="0"/>
                                   <Component id="jLabelPassword" alignment="0" min="-2" pref="67" max="-2" attributes="0"/>
                               </Group>
-                              <EmptySpace min="-2" pref="87" max="-2" attributes="0"/>
-                              <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="jTextFieldUsuario" min="-2" pref="71" max="-2" attributes="0"/>
-                                  <Component id="jPasswordField" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="48" max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                  <Component id="jPasswordField" pref="110" max="32767" attributes="0"/>
+                                  <Component id="jTextFieldUsuario" max="32767" attributes="0"/>
                               </Group>
                           </Group>
                       </Group>

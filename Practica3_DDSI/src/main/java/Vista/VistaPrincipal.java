@@ -35,6 +35,8 @@ public class VistaPrincipal extends javax.swing.JFrame {
         jMenuItemGestionGuias = new javax.swing.JMenuItem();
         Salir = new javax.swing.JMenu();
         jMenuItemSalirAplicacion = new javax.swing.JMenuItem();
+        jMenu1 = new javax.swing.JMenu();
+        jMenuItemReservas = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         setTitle("Huelva Sin Límites");
@@ -79,6 +81,14 @@ public class VistaPrincipal extends javax.swing.JFrame {
 
         jMenuBar1.add(Salir);
 
+        jMenu1.setText("Utilidades");
+
+        jMenuItemReservas.setText("Reservas");
+        jMenuItemReservas.setActionCommand("GestionReservas");
+        jMenu1.add(jMenuItemReservas);
+
+        jMenuBar1.add(jMenu1);
+
         setJMenuBar(jMenuBar1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -103,11 +113,13 @@ public class VistaPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenu Guias;
     private javax.swing.JMenu Inicio;
     private javax.swing.JMenu Salir;
+    private javax.swing.JMenu jMenu1;
     private javax.swing.JMenuBar jMenuBar1;
     public javax.swing.JMenuItem jMenuItemGestionAventuras;
     public javax.swing.JMenuItem jMenuItemGestionClientes;
     public javax.swing.JMenuItem jMenuItemGestionGuias;
     public javax.swing.JMenuItem jMenuItemPaginaPrincipal;
+    public javax.swing.JMenuItem jMenuItemReservas;
     public javax.swing.JMenuItem jMenuItemSalirAplicacion;
     // End of variables declaration//GEN-END:variables
 }

@@ -2,6 +2,9 @@ Controlador\ControladorTurno.class
 Vista\GestionTablasCliente$1.class
 Vista\VistaGestionGuias.class
 Vista\VistaCliente.class
+Controlador\ControladorReserva.class
+Vista\GestionTablasReserva$1.class
+Modelo\ReservaDAO.class
 Vista\GestionTablasGuia.class
 Vista\VistaConexion.class
 Controlador\ControladorPrincipal$1.class
@@ -30,6 +33,7 @@ Controlador\ConversorFechas.class
 Aplicacion\Pr3_2627.class
 Vista\GestionTablasAventura.class
 Vista\VistaCRUDAventura.class
+Vista\GestionTablasReserva.class
 Vista\VistaPrincipal.class
 Vista\VistaCRUDCliente.class
 Vista\VistaCRUDGuia.class
@@ -38,4 +42,6 @@ Controlador\ControladorPrincipal.class
 Vista\GestionTablasTurno.class
 Controlador\ControladorCliente.class
 Modelo\Turno.class
+Vista\VistaReservas.class
+Vista\VistaCRUDReserva.class
 Vista\VistaTurno.class

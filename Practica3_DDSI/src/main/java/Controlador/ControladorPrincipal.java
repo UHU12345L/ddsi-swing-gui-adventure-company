@@ -26,6 +26,7 @@ public class ControladorPrincipal implements ActionListener {
     private final ControladorCliente controladorCliente;
     private final ControladorGuia controladorGuia;
     private final ControladorAventura controladorAventura;
+    private final ControladorReserva controladorReserva; 
 
     /**
      * Crea la ventana principal con sus paneles y la muestra.
@@ -43,6 +44,7 @@ public class ControladorPrincipal implements ActionListener {
         controladorCliente = new ControladorCliente(sessionFactory, vCliente);
         controladorGuia = new ControladorGuia(sessionFactory, vGuia);
         controladorAventura = new ControladorAventura(sessionFactory, vAventura);
+        controladorReserva = new ControladorReserva(sessionFactory);   // su propio JDialog, sin panel
 
         // CardLayout: los paneles, como cartas, en la misma zona de la ventana
         cardLayout = new CardLayout();
@@ -69,7 +71,8 @@ public class ControladorPrincipal implements ActionListener {
         vPrincipal.jMenuItemGestionClientes.addActionListener(this);
         vPrincipal.jMenuItemGestionGuias.addActionListener(this);
         vPrincipal.jMenuItemSalirAplicacion.addActionListener(this);
-
+        vPrincipal.jMenuItemReservas.addActionListener(this);
+        
         // La X de la ventana hace lo mismo que el menú Salir
         vPrincipal.addWindowListener(new WindowAdapter() {
             @Override
@@ -97,6 +100,9 @@ public class ControladorPrincipal implements ActionListener {
                 controladorGuia.InicializarVista();
                 muestraPanel("Guias");
                 break;
+            case "GestionReservas":
+                 controladorReserva.gestionaReservas();   // abre el JDialog modal de reservas
+                 break;
             case "SalirAplicacion":
                 salirAplicacion();
                 break;
