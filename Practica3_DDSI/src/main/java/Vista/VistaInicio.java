@@ -1,16 +1,35 @@
 package Vista;
 
+import java.awt.Graphics;
+import java.awt.Image;
+import javax.swing.ImageIcon;
+
 /**
+ * Panel de inicio con fondo personalizado (ítem 15 del checklist).
+ * La imagen está en src/main/resources/imagenes/fondo_inicio.jpg.
  *
  * @author Laura
  */
 public class VistaInicio extends javax.swing.JPanel {
+
+    // Imagen de fondo: getResource la busca dentro del proyecto (carpeta resources)
+    private final Image fondo = new ImageIcon(getClass().getResource("/imagenes/fondo_inicio.jpg")).getImage();
 
     /**
      * Creates new form VistaInicio
      */
     public VistaInicio() {
         initComponents();
+    }
+
+    /**
+     * Dibuja la imagen de fondo ocupando todo el panel; Swing lo llama solo al pintar el panel.
+     * @param g objeto con el que se dibuja
+     */
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        g.drawImage(fondo, 0, 0, getWidth(), getHeight(), this);   // estirada al tamaño del panel
     }
 
     /**
@@ -24,23 +43,23 @@ public class VistaInicio extends javax.swing.JPanel {
 
         jLabel1 = new javax.swing.JLabel();
 
-        jLabel1.setText("Bienvenido");
+        jLabel1.setFont(new java.awt.Font("SansSerif", 1, 34)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setText("Bienvenido a Huelva Sin Límites");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(144, 144, 144)
-                .addComponent(jLabel1)
-                .addContainerGap(197, Short.MAX_VALUE))
+            .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, 400, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(22, 22, 22)
+                .addGap(40, 40, 40)
                 .addComponent(jLabel1)
-                .addContainerGap(262, Short.MAX_VALUE))
+                .addContainerGap(244, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 

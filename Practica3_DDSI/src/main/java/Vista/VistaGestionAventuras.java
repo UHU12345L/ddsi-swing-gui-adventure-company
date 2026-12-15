@@ -1,6 +1,8 @@
 package Vista;
 
 /**
+ * Panel "Gestión de Aventuras": filtro de búsqueda + tabla de aventuras + botones del CRUD.
+ * La lógica está en ControladorAventura (aquí solo están los componentes, todos public).
  *
  * @author Laura
  */
@@ -23,6 +25,11 @@ public class VistaGestionAventuras extends javax.swing.JPanel {
     private void initComponents() {
 
         jLabel1 = new javax.swing.JLabel();
+        jLabelFiltro = new javax.swing.JLabel();
+        jComboBoxCampoFiltro = new javax.swing.JComboBox<>();
+        jTextFieldValorFiltro = new javax.swing.JTextField();
+        jButtonFiltrar = new javax.swing.JButton();
+        jButtonQuitarFiltro = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTableAventuras = new javax.swing.JTable();
         jButtonNuevaAventura = new javax.swing.JButton();
@@ -30,17 +37,25 @@ public class VistaGestionAventuras extends javax.swing.JPanel {
         jButtonModificarAventura = new javax.swing.JButton();
         jButtonGestionTurnos = new javax.swing.JButton();
 
-        jLabel1.setText("Gestion Aventuras");
+        jLabel1.setText("Gestión de Aventuras");
+
+        jLabelFiltro.setText("Buscar por:");
+
+        jComboBoxCampoFiltro.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Nombre", "Tipo", "Dificultad", "Precio máximo" }));
+
+        jButtonFiltrar.setText("Filtrar");
+        jButtonFiltrar.setActionCommand("FiltrarAventuras");
+
+        jButtonQuitarFiltro.setText("Quitar filtro");
+        jButtonQuitarFiltro.setActionCommand("QuitarFiltroAventuras");
 
         jScrollPane1.setViewportView(jTableAventuras);
 
         jButtonNuevaAventura.setText("Nuevo");
         jButtonNuevaAventura.setActionCommand("NuevaAventura");
-        jButtonNuevaAventura.addActionListener(this::jButtonNuevaAventuraActionPerformed);
 
         jButtonBajaAventura.setText("Baja");
         jButtonBajaAventura.setActionCommand("BajaAventura");
-        jButtonBajaAventura.addActionListener(this::jButtonBajaAventuraActionPerformed);
 
         jButtonModificarAventura.setText("Modificar");
         jButtonModificarAventura.setActionCommand("ModificarAventura");
@@ -55,23 +70,27 @@ public class VistaGestionAventuras extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 900, Short.MAX_VALUE)
+                    .addComponent(jLabel1)
                     .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jScrollPane1)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(jLabel1)
-                                .addGap(0, 0, Short.MAX_VALUE)))
-                        .addContainerGap())
+                        .addComponent(jLabelFiltro)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jComboBoxCampoFiltro, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jTextFieldValorFiltro, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jButtonFiltrar)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jButtonQuitarFiltro))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(6, 6, 6)
                         .addComponent(jButtonNuevaAventura)
-                        .addGap(182, 182, 182)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jButtonBajaAventura)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 183, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jButtonModificarAventura)
-                        .addGap(180, 180, 180)
-                        .addComponent(jButtonGestionTurnos)
-                        .addGap(67, 67, 67))))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jButtonGestionTurnos)))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -79,33 +98,37 @@ public class VistaGestionAventuras extends javax.swing.JPanel {
                 .addGap(22, 22, 22)
                 .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 225, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabelFiltro)
+                    .addComponent(jComboBoxCampoFiltro)
+                    .addComponent(jTextFieldValorFiltro)
+                    .addComponent(jButtonFiltrar)
+                    .addComponent(jButtonQuitarFiltro))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 260, Short.MAX_VALUE)
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButtonNuevaAventura)
                     .addComponent(jButtonBajaAventura)
                     .addComponent(jButtonModificarAventura)
                     .addComponent(jButtonGestionTurnos))
-                .addContainerGap(220, Short.MAX_VALUE))
+                .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
-
-    private void jButtonNuevaAventuraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonNuevaAventuraActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButtonNuevaAventuraActionPerformed
-
-    private void jButtonBajaAventuraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonBajaAventuraActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButtonBajaAventuraActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     public javax.swing.JButton jButtonBajaAventura;
+    public javax.swing.JButton jButtonFiltrar;
     public javax.swing.JButton jButtonGestionTurnos;
     public javax.swing.JButton jButtonModificarAventura;
     public javax.swing.JButton jButtonNuevaAventura;
+    public javax.swing.JButton jButtonQuitarFiltro;
+    public javax.swing.JComboBox<String> jComboBoxCampoFiltro;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabelFiltro;
     private javax.swing.JScrollPane jScrollPane1;
     public javax.swing.JTable jTableAventuras;
+    public javax.swing.JTextField jTextFieldValorFiltro;
     // End of variables declaration//GEN-END:variables
 }

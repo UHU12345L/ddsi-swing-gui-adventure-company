@@ -33,10 +33,11 @@ public class VistaPrincipal extends javax.swing.JFrame {
         jMenuItemGestionClientes = new javax.swing.JMenuItem();
         Guias = new javax.swing.JMenu();
         jMenuItemGestionGuias = new javax.swing.JMenuItem();
+        Utilidades = new javax.swing.JMenu();
+        jMenuItemReservas = new javax.swing.JMenuItem();
+        jMenuItemEstadisticas = new javax.swing.JMenuItem();
         Salir = new javax.swing.JMenu();
         jMenuItemSalirAplicacion = new javax.swing.JMenuItem();
-        jMenu1 = new javax.swing.JMenu();
-        jMenuItemReservas = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         setTitle("Huelva Sin Límites");
@@ -65,13 +66,25 @@ public class VistaPrincipal extends javax.swing.JFrame {
 
         jMenuBar1.add(Clientes);
 
-        Guias.setText("Guias");
+        Guias.setText("Guías");
 
         jMenuItemGestionGuias.setText("Gestión de Guías");
         jMenuItemGestionGuias.setActionCommand("GestionGuias");
         Guias.add(jMenuItemGestionGuias);
 
         jMenuBar1.add(Guias);
+
+        Utilidades.setText("Utilidades");
+
+        jMenuItemReservas.setText("Reservas");
+        jMenuItemReservas.setActionCommand("GestionReservas");
+        Utilidades.add(jMenuItemReservas);
+
+        jMenuItemEstadisticas.setText("Estadísticas de ocupación");
+        jMenuItemEstadisticas.setActionCommand("EstadisticasOcupacion");
+        Utilidades.add(jMenuItemEstadisticas);
+
+        jMenuBar1.add(Utilidades);
 
         Salir.setText("Salir");
 
@@ -80,14 +93,6 @@ public class VistaPrincipal extends javax.swing.JFrame {
         Salir.add(jMenuItemSalirAplicacion);
 
         jMenuBar1.add(Salir);
-
-        jMenu1.setText("Utilidades");
-
-        jMenuItemReservas.setText("Reservas");
-        jMenuItemReservas.setActionCommand("GestionReservas");
-        jMenu1.add(jMenuItemReservas);
-
-        jMenuBar1.add(jMenu1);
 
         setJMenuBar(jMenuBar1);
 
@@ -113,8 +118,9 @@ public class VistaPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenu Guias;
     private javax.swing.JMenu Inicio;
     private javax.swing.JMenu Salir;
-    private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenu Utilidades;
     private javax.swing.JMenuBar jMenuBar1;
+    public javax.swing.JMenuItem jMenuItemEstadisticas;
     public javax.swing.JMenuItem jMenuItemGestionAventuras;
     public javax.swing.JMenuItem jMenuItemGestionClientes;
     public javax.swing.JMenuItem jMenuItemGestionGuias;

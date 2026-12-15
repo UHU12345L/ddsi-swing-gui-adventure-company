@@ -7,6 +7,7 @@ import Modelo.GuiaDAO;
 import Modelo.Turno;
 import Modelo.TurnoDAO;
 import Vista.GestionTablasTurno;
+import Vista.VistaCRUDTurno;
 import Vista.VistaMensajes;
 import Vista.VistaTurnos;
 import java.awt.Dialog;
@@ -21,6 +22,10 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 
 /**
+ * Controlador de la gestión de turnos de una aventura:
+ *  - VistaTurnos (diálogo con la tabla y los botones Añadir Turno / Baja de Turno / Cerrar)
+ *  - VistaCRUDTurno (diálogo modal para añadir un turno; el código se genera al abrirlo)
+ * Comprueba las reglas R4 y R5 (solapes) antes de guardar.
  *
  * @author Laura
  */
@@ -31,7 +36,8 @@ public class ControladorTurno implements ActionListener {
     private final AventuraDAO aventuraDAO;
     private final GuiaDAO guiaDAO;
     private final VistaMensajes vistaMensajes;
-    private final VistaTurnos vTurnos;   // JDialog con la tabla de turnos y el formulario
+    private final VistaTurnos vTurnos;         // JDialog con la tabla de turnos
+    private final VistaCRUDTurno vCRUDTurno;   // JDialog para añadir un turno
     private String idAventura;           // aventura cuyos turnos se están mostrando
 
     ControladorTurno(SessionFactory sessionFactory) {
@@ -41,6 +47,7 @@ public class ControladorTurno implements ActionListener {
         this.guiaDAO = new GuiaDAO();
         this.vistaMensajes = new VistaMensajes();
         this.vTurnos = new VistaTurnos();
+        this.vCRUDTurno = new VistaCRUDTurno();
         GestionTablasTurno.inicializarTablaTurnos(vTurnos);
         GestionTablasTurno.dibujarTablaTurnos(vTurnos);
         configuraDialogo();
@@ -52,19 +59,33 @@ public class ControladorTurno implements ActionListener {
         vTurnos.setModalityType(Dialog.ModalityType.APPLICATION_MODAL);
         vTurnos.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
         vTurnos.setResizable(false);
+
+        // Mismo patrón para el diálogo de añadir turno (modal: setVisible(true) se queda esperando)
+        vCRUDTurno.setLocationRelativeTo(null);
+        vCRUDTurno.setModalityType(Dialog.ModalityType.APPLICATION_MODAL);
+        vCRUDTurno.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        vCRUDTurno.setResizable(false);
     }
 
     private void addListeners() {
         vTurnos.jButtonAnadirTurno.addActionListener(this);
         vTurnos.jButtonEliminarTurno.addActionListener(this);
         vTurnos.jButtonCerrarTurnos.addActionListener(this);
+        vCRUDTurno.jButtonAceptar.addActionListener(this);
+        vCRUDTurno.jButtonCancelar.addActionListener(this);
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
         switch (e.getActionCommand()) {
-            case "AnadirTurno":
+            case "AnadirTurno":        // botón "Añadir Turno" de VistaTurnos -> abre VistaCRUDTurno
+                nuevoTurno();
+                break;
+            case "AceptarTurno":       // botón "Aceptar" de VistaCRUDTurno -> valida y guarda
                 anadirTurno();
+                break;
+            case "CancelarTurno":
+                vCRUDTurno.dispose();
                 break;
             case "EliminarTurno":
                 eliminarTurno();
@@ -81,9 +102,6 @@ public class ControladorTurno implements ActionListener {
      */
     public void gestionaTurnos(String idAventura) {
         this.idAventura = idAventura;
-        vTurnos.jDateChooserFecha.setDate(null);
-        vTurnos.jTextFieldHora.setText("");
-        vTurnos.jTextFieldCapacidad.setText("");
 
         Session sesion = null;
         Transaction tr = null;
@@ -91,14 +109,16 @@ public class ControladorTurno implements ActionListener {
             sesion = sessionFactory.openSession();
             tr = sesion.beginTransaction();
             Aventura aventura = aventuraDAO.buscaAventuraPorId(sesion, idAventura);
-            vTurnos.jLabelAventura.setText("Aventura " + aventura.getIdAventura() + ": " + aventura.getNombre()
-                    + " (" + aventura.getDuracion() + " min)");
+            String textoAventura = aventura.getIdAventura() + ": " + aventura.getNombre()
+                    + " (" + aventura.getDuracion() + " min)";
+            vTurnos.jLabelAventura.setText("Aventura " + textoAventura);
+            vCRUDTurno.jTextFieldAventura.setText(textoAventura);   // se muestra también al añadir
 
-            // Desplegable de guías: "G001 - Nombre Apellidos"
-            vTurnos.jComboBoxGuia.removeAllItems();
+            // Desplegable de guías del diálogo de añadir: "G001 - Nombre Apellidos"
+            vCRUDTurno.jComboBoxGuia.removeAllItems();
             List<Guia> guias = guiaDAO.listaGuias(sesion);
             for (Guia g : guias) {
-                vTurnos.jComboBoxGuia.addItem(g.getIdGuia() + " - " + g.getNombre() + " " + g.getApellidos());
+                vCRUDTurno.jComboBoxGuia.addItem(g.getIdGuia() + " - " + g.getNombre() + " " + g.getApellidos());
             }
             tr.commit();
         } catch (Exception ex) {
@@ -140,17 +160,53 @@ public class ControladorTurno implements ActionListener {
         }
     }
 
+    /**
+     * Botón "Añadir Turno": genera el código del turno (R13) y abre el diálogo VistaCRUDTurno vacío.
+     */
+    private void nuevoTurno() {
+        String idTurno = null;
+        Session sesion = null;
+        Transaction tr = null;
+        try {
+            sesion = sessionFactory.openSession();
+            tr = sesion.beginTransaction();
+            idTurno = turnoDAO.generaIdTurno(sesion);   // R13: Tnnnn (siguiente código libre)
+            tr.commit();
+        } catch (Exception ex) {
+            if (tr != null && tr.isActive()) {
+                tr.rollback();
+            }
+            vistaMensajes.Mensaje(vTurnos, "Error al generar el código del turno\n" + ex.getMessage(), "AVISO", "error");
+            return;
+        } finally {
+            if (sesion != null && sesion.isOpen()) {
+                sesion.close();
+            }
+        }
+
+        vCRUDTurno.jTextFieldIdTurno.setText(idTurno);   // no editable: lo pone el programa
+        vCRUDTurno.jDateChooserFecha.setDate(null);
+        vCRUDTurno.jTextFieldHora.setText("");
+        vCRUDTurno.jTextFieldCapacidad.setText("");
+        vCRUDTurno.setVisible(true);   // modal: el código sigue aquí cuando se cierra el diálogo
+        refrescaTablaTurnos();
+    }
+
+    /**
+     * Botón "Aceptar" de VistaCRUDTurno: valida los datos, comprueba R4/R5 y guarda el turno.
+     */
     private void anadirTurno() {
-        Date fechaChooser = vTurnos.jDateChooserFecha.getDate();
-        String textoHora = vTurnos.jTextFieldHora.getText().trim();
-        String textoCapacidad = vTurnos.jTextFieldCapacidad.getText().trim();
+        String idTurno = vCRUDTurno.jTextFieldIdTurno.getText();
+        Date fechaChooser = vCRUDTurno.jDateChooserFecha.getDate();
+        String textoHora = vCRUDTurno.jTextFieldHora.getText().trim();
+        String textoCapacidad = vCRUDTurno.jTextFieldCapacidad.getText().trim();
 
         if (fechaChooser == null) {
-            vistaMensajes.Mensaje(vTurnos, "Elija la fecha del turno", "AVISO", "error");
+            vistaMensajes.Mensaje(vCRUDTurno, "Elija la fecha del turno", "AVISO", "error");
             return;
         }
-        if (vTurnos.jComboBoxGuia.getSelectedItem() == null) {
-            vistaMensajes.Mensaje(vTurnos, "No hay guías dados de alta", "AVISO", "error");
+        if (vCRUDTurno.jComboBoxGuia.getSelectedItem() == null) {
+            vistaMensajes.Mensaje(vCRUDTurno, "No hay guías dados de alta", "AVISO", "error");
             return;
         }
 
@@ -163,22 +219,22 @@ public class ControladorTurno implements ActionListener {
             minutos = Integer.parseInt(partes[1]);    // si no hay ":" salta ArrayIndexOutOfBoundsException
             capacidad = Short.parseShort(textoCapacidad);
         } catch (Exception ex) {
-            vistaMensajes.Mensaje(vTurnos, "La hora debe tener el formato HH:mm y la capacidad debe ser un número",
+            vistaMensajes.Mensaje(vCRUDTurno, "La hora debe tener el formato HH:mm y la capacidad debe ser un número",
                     "AVISO", "error");
             return;
         }
         if (hora < 0 || hora > 23 || minutos < 0 || minutos > 59) {
-            vistaMensajes.Mensaje(vTurnos, "Hora no válida", "AVISO", "error");
+            vistaMensajes.Mensaje(vCRUDTurno, "Hora no válida", "AVISO", "error");
             return;
         }
         if (capacidad <= 0) {   // CHECK capacidad > 0
-            vistaMensajes.Mensaje(vTurnos, "La capacidad debe ser mayor que 0", "AVISO", "error");
+            vistaMensajes.Mensaje(vCRUDTurno, "La capacidad debe ser mayor que 0", "AVISO", "error");
             return;
         }
 
         // fecha del calendario + hora escrita -> LocalDateTime
         LocalDateTime fechaHora = ConversorFechas.dateALocalDate(fechaChooser).atTime(hora, minutos);
-        String elegido = (String) vTurnos.jComboBoxGuia.getSelectedItem();
+        String elegido = (String) vCRUDTurno.jComboBoxGuia.getSelectedItem();
         String idGuia = elegido.substring(0, 4);   // "G001 - Ana López" -> "G001"
 
         Session sesion = null;
@@ -188,34 +244,30 @@ public class ControladorTurno implements ActionListener {
             tr = sesion.beginTransaction();
             Aventura aventura = aventuraDAO.buscaAventuraPorId(sesion, idAventura);
             Guia guia = guiaDAO.buscaGuiaPorId(sesion, idGuia);
-            String idTurno = turnoDAO.generaIdTurno(sesion);   // R13: Tnnnn
 
             Turno turno = new Turno(idTurno, fechaHora, capacidad, aventura, guia);
             String error = compruebaSolapes(turno);   // R4 y R5
             if (error != null) {
                 tr.rollback();
-                vistaMensajes.Mensaje(vTurnos, error, "AVISO", "error");
+                vistaMensajes.Mensaje(vCRUDTurno, error, "AVISO", "error");
             } else {
                 turnoDAO.insertaTurno(sesion, turno);
                 aventura.getTurnos().add(turno);   // se sincronizan los dos lados inversos
                 guia.getTurnos().add(turno);
                 tr.commit();
-                vistaMensajes.Mensaje(vTurnos, "Turno " + idTurno + " añadido correctamente", "AVISO", "info");
-                vTurnos.jDateChooserFecha.setDate(null);
-                vTurnos.jTextFieldHora.setText("");
-                vTurnos.jTextFieldCapacidad.setText("");
+                vistaMensajes.Mensaje(vCRUDTurno, "Turno " + idTurno + " añadido correctamente", "AVISO", "info");
+                vCRUDTurno.dispose();   // se cierra el diálogo y nuevoTurno() refresca la tabla
             }
         } catch (Exception ex) {
             if (tr != null && tr.isActive()) {
                 tr.rollback();
             }
-            vistaMensajes.Mensaje(vTurnos, "Error al añadir el turno\n" + ex.getMessage(), "AVISO", "error");
+            vistaMensajes.Mensaje(vCRUDTurno, "Error al añadir el turno\n" + ex.getMessage(), "AVISO", "error");
         } finally {
             if (sesion != null && sesion.isOpen()) {
                 sesion.close();
             }
         }
-        refrescaTablaTurnos();
     }
 
     private void eliminarTurno() {

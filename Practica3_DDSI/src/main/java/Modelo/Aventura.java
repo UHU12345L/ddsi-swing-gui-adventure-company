@@ -158,7 +158,9 @@ public class Aventura implements Serializable {
     @Override
     public int hashCode() {
         int hash = 0;
-        hash += (idAventura != null ? idAventura.hashCode() : 0);
+        if (idAventura != null) {
+            hash += idAventura.hashCode();
+        }
         return hash;
     }
 

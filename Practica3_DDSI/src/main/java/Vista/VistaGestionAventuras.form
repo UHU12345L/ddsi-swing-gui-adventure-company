@@ -19,28 +19,30 @@
           <Group type="102" alignment="0" attributes="0">
               <EmptySpace max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
+                  <Component id="jScrollPane1" pref="900" max="32767" attributes="0"/>
+                  <Component id="jLabel1" min="-2" max="-2" attributes="0"/>
                   <Group type="102" alignment="0" attributes="0">
-                      <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="jScrollPane1" max="32767" attributes="0"/>
-                          <Group type="102" attributes="0">
-                              <Component id="jLabel1" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
-                          </Group>
-                      </Group>
-                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="jLabelFiltro" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <Component id="jComboBoxCampoFiltro" min="-2" pref="140" max="-2" attributes="0"/>
+                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <Component id="jTextFieldValorFiltro" min="-2" pref="200" max="-2" attributes="0"/>
+                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <Component id="jButtonFiltrar" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <Component id="jButtonQuitarFiltro" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <Group type="102" alignment="0" attributes="0">
-                      <EmptySpace min="6" pref="6" max="-2" attributes="0"/>
                       <Component id="jButtonNuevaAventura" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="-2" pref="182" max="-2" attributes="0"/>
+                      <EmptySpace type="related" max="-2" attributes="0"/>
                       <Component id="jButtonBajaAventura" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace pref="183" max="32767" attributes="0"/>
+                      <EmptySpace type="related" max="-2" attributes="0"/>
                       <Component id="jButtonModificarAventura" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="-2" pref="180" max="-2" attributes="0"/>
+                      <EmptySpace type="related" max="-2" attributes="0"/>
                       <Component id="jButtonGestionTurnos" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="-2" pref="67" max="-2" attributes="0"/>
                   </Group>
               </Group>
+              <EmptySpace max="-2" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -49,16 +51,24 @@
           <Group type="102" alignment="0" attributes="0">
               <EmptySpace min="-2" pref="22" max="-2" attributes="0"/>
               <Component id="jLabel1" min="-2" max="-2" attributes="0"/>
-              <EmptySpace max="-2" attributes="0"/>
-              <Component id="jScrollPane1" min="-2" pref="225" max="-2" attributes="0"/>
-              <EmptySpace type="separate" max="-2" attributes="0"/>
+              <EmptySpace type="related" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="3" attributes="0">
+                  <Component id="jLabelFiltro" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="jComboBoxCampoFiltro" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="jTextFieldValorFiltro" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="jButtonFiltrar" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="jButtonQuitarFiltro" alignment="3" min="-2" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace type="related" max="-2" attributes="0"/>
+              <Component id="jScrollPane1" pref="260" max="32767" attributes="0"/>
+              <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
                   <Component id="jButtonNuevaAventura" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="jButtonBajaAventura" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="jButtonModificarAventura" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="jButtonGestionTurnos" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace pref="220" max="32767" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -66,8 +76,52 @@
   <SubComponents>
     <Component class="javax.swing.JLabel" name="jLabel1">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Gestion Aventuras"/>
+        <Property name="text" type="java.lang.String" value="Gesti&#xf3;n de Aventuras"/>
       </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="jLabelFiltro">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Buscar por:"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="jComboBoxCampoFiltro">
+      <Properties>
+        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+          <StringArray count="4">
+            <StringItem index="0" value="Nombre"/>
+            <StringItem index="1" value="Tipo"/>
+            <StringItem index="2" value="Dificultad"/>
+            <StringItem index="3" value="Precio m&#xe1;ximo"/>
+          </StringArray>
+        </Property>
+      </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+        <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="1"/>
+      </AuxValues>
+    </Component>
+    <Component class="javax.swing.JTextField" name="jTextFieldValorFiltro">
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="1"/>
+      </AuxValues>
+    </Component>
+    <Component class="javax.swing.JButton" name="jButtonFiltrar">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Filtrar"/>
+        <Property name="actionCommand" type="java.lang.String" value="FiltrarAventuras"/>
+      </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="1"/>
+      </AuxValues>
+    </Component>
+    <Component class="javax.swing.JButton" name="jButtonQuitarFiltro">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Quitar filtro"/>
+        <Property name="actionCommand" type="java.lang.String" value="QuitarFiltroAventuras"/>
+      </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="1"/>
+      </AuxValues>
     </Component>
     <Container class="javax.swing.JScrollPane" name="jScrollPane1">
       <AuxValues>
@@ -88,9 +142,6 @@
         <Property name="text" type="java.lang.String" value="Nuevo"/>
         <Property name="actionCommand" type="java.lang.String" value="NuevaAventura"/>
       </Properties>
-      <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButtonNuevaAventuraActionPerformed"/>
-      </Events>
       <AuxValues>
         <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="1"/>
       </AuxValues>
@@ -100,9 +151,6 @@
         <Property name="text" type="java.lang.String" value="Baja"/>
         <Property name="actionCommand" type="java.lang.String" value="BajaAventura"/>
       </Properties>
-      <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButtonBajaAventuraActionPerformed"/>
-      </Events>
       <AuxValues>
         <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="1"/>
       </AuxValues>

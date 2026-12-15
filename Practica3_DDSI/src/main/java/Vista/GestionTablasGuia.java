@@ -6,8 +6,6 @@ import java.util.List;
 import javax.swing.JTable;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.table.TableColumn;
-import javax.swing.table.TableColumnModel;
 
 /**
  * Clase de utilidad con los métodos que gestionan la tabla (JTable) de guías.
@@ -16,6 +14,7 @@ import javax.swing.table.TableColumnModel;
 public class GestionTablasGuia {
 
     private static DefaultTableModel modeloTablaGuias;
+    private static JTable tablaGuias;   // la tabla de la vista (para ajustar el ancho de sus columnas)
 
     // fechaAlta es java.util.Date (no LocalDate), por eso se formatea con SimpleDateFormat
     private static final SimpleDateFormat FORMATO_FECHA = new SimpleDateFormat("dd/MM/yyyy");
@@ -32,6 +31,7 @@ public class GestionTablasGuia {
             }
         };
         vGuias.jTableGuias.setModel(modeloTablaGuias);
+        tablaGuias = vGuias.jTableGuias;   // se guarda la tabla para ajustar sus columnas al rellenarla
     }
 
     /**
@@ -42,18 +42,12 @@ public class GestionTablasGuia {
         String[] columnasTabla = {"Guía", "Nombre", "Apellidos", "Teléfono", "Email", "Fecha de Alta"};
         modeloTablaGuias.setColumnIdentifiers(columnasTabla);
 
-        vGuias.jTableGuias.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
+        // AUTO_RESIZE_OFF: cada columna con su ancho; si no caben, sale barra horizontal (sin "...")
+        vGuias.jTableGuias.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
         vGuias.jTableGuias.getTableHeader().setResizingAllowed(false);
         vGuias.jTableGuias.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-        int[] anchuras = {60, 120, 200, 110, 250, 110};
-        TableColumnModel modeloColumna = vGuias.jTableGuias.getColumnModel();
-        for (int i = 0; i < anchuras.length; i++) {
-            TableColumn columna = modeloColumna.getColumn(i);
-            int ancho = anchuras[i];
-            columna.setMinWidth(ancho);
-            columna.setPreferredWidth(ancho);
-        }
+        // Los anchos los calcula UtilTablas.ajustarColumnas al rellenar la tabla
     }
 
     /**
@@ -84,5 +78,6 @@ public class GestionTablasGuia {
             }
             modeloTablaGuias.addRow(fila);
         }
+        UtilTablas.ajustarColumnas(tablaGuias);   // ancho de cada columna = su dato más largo
     }
 }

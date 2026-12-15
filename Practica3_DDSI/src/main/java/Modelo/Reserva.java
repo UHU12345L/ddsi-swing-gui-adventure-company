@@ -141,7 +141,9 @@ public class Reserva implements Serializable {
     @Override
     public int hashCode() {
         int hash = 0;
-        hash += (idReserva != null ? idReserva.hashCode() : 0);
+        if (idReserva != null) {
+            hash += idReserva.hashCode();
+        }
         return hash;
     }
 

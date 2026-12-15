@@ -131,7 +131,9 @@ public class Guia implements Serializable {
     @Override
     public int hashCode() {
         int hash = 0;
-        hash += (idGuia != null ? idGuia.hashCode() : 0);
+        if (idGuia != null) {
+            hash += idGuia.hashCode();
+        }
         return hash;
     }
 

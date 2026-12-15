@@ -166,7 +166,9 @@ public class Cliente implements Serializable {
     @Override
     public int hashCode() {
         int hash = 0;
-        hash += (idCliente != null ? idCliente.hashCode() : 0);
+        if (idCliente != null) {
+            hash += idCliente.hashCode();
+        }
         return hash;
     }
 

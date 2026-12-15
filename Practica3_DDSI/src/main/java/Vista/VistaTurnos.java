@@ -1,12 +1,12 @@
 package Vista;
 
 /**
+ * Diálogo modal "Gestión de Turnos": tabla con los turnos de una aventura y botones Añadir / Baja / Cerrar.
+ * Lo controla ControladorTurno.
  *
  * @author Laura
  */
 public class VistaTurnos extends javax.swing.JDialog {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VistaTurnos.class.getName());
 
     /**
      * Creates new form VistaTurnos
@@ -27,53 +27,22 @@ public class VistaTurnos extends javax.swing.JDialog {
         jLabelAventura = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTableTurnos = new javax.swing.JTable();
-        jDateChooserFecha = new com.toedter.calendar.JDateChooser();
-        jLabelFecha = new javax.swing.JLabel();
-        jLabelHora = new javax.swing.JLabel();
-        jTextFieldHora = new javax.swing.JTextField();
-        jLabelCapacidad = new javax.swing.JLabel();
-        jTextFieldCapacidad = new javax.swing.JTextField();
-        jLabelGuia = new javax.swing.JLabel();
-        jComboBoxGuia = new javax.swing.JComboBox<>();
         jButtonAnadirTurno = new javax.swing.JButton();
         jButtonEliminarTurno = new javax.swing.JButton();
         jButtonCerrarTurnos = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Gestión de Turnos");
 
-        jLabelAventura.setText("jLabel1");
+        jLabelAventura.setText("Aventura");
+        jLabelAventura.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
 
-        jTableTurnos.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
-            },
-            new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
-            }
-        ));
         jScrollPane1.setViewportView(jTableTurnos);
 
-        jLabelFecha.setText("Fecha");
-
-        jLabelHora.setText("Hora");
-
-        jTextFieldHora.addActionListener(this::jTextFieldHoraActionPerformed);
-
-        jLabelCapacidad.setText("Capacidad");
-
-        jTextFieldCapacidad.addActionListener(this::jTextFieldCapacidadActionPerformed);
-
-        jLabelGuia.setText("Guia");
-
-        jComboBoxGuia.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-
-        jButtonAnadirTurno.setText("Añadir");
+        jButtonAnadirTurno.setText("Añadir Turno");
         jButtonAnadirTurno.setActionCommand("AnadirTurno");
 
-        jButtonEliminarTurno.setText("Eliminar");
+        jButtonEliminarTurno.setText("Baja de Turno");
         jButtonEliminarTurno.setActionCommand("EliminarTurno");
 
         jButtonCerrarTurnos.setText("Cerrar");
@@ -86,103 +55,41 @@ public class VistaTurnos extends javax.swing.JDialog {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabelAventura)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 560, Short.MAX_VALUE)
                     .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jScrollPane1)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(jLabelAventura, javax.swing.GroupLayout.PREFERRED_SIZE, 379, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(0, 0, Short.MAX_VALUE)))
-                        .addContainerGap())
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(11, 11, 11)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(jComboBoxGuia, javax.swing.GroupLayout.PREFERRED_SIZE, 242, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addComponent(jButtonAnadirTurno)
-                                        .addGap(196, 196, 196)))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jButtonEliminarTurno))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addComponent(jLabelGuia, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addComponent(jLabelFecha, javax.swing.GroupLayout.PREFERRED_SIZE, 63, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(jDateChooserFecha, javax.swing.GroupLayout.PREFERRED_SIZE, 189, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 177, Short.MAX_VALUE)))
-                                .addComponent(jLabelHora, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(jTextFieldHora, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(99, 99, 99)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                                .addComponent(jLabelCapacidad, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(jTextFieldCapacidad, javax.swing.GroupLayout.PREFERRED_SIZE, 236, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(38, 38, 38))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                                .addComponent(jButtonCerrarTurnos)
-                                .addGap(55, 55, 55))))))
+                        .addComponent(jButtonAnadirTurno)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jButtonEliminarTurno)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jButtonCerrarTurnos)))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabelAventura, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jLabelAventura)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(49, 49, 49)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jDateChooserFecha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabelFecha)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jLabelHora)
-                        .addComponent(jTextFieldHora, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(jLabelCapacidad)
-                        .addComponent(jTextFieldCapacidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabelGuia)
-                    .addComponent(jComboBoxGuia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButtonAnadirTurno)
                     .addComponent(jButtonEliminarTurno)
                     .addComponent(jButtonCerrarTurnos))
-                .addContainerGap(14, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jTextFieldHoraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldHoraActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextFieldHoraActionPerformed
-
-    private void jTextFieldCapacidadActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldCapacidadActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextFieldCapacidadActionPerformed
-
-    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     public javax.swing.JButton jButtonAnadirTurno;
     public javax.swing.JButton jButtonCerrarTurnos;
     public javax.swing.JButton jButtonEliminarTurno;
-    public javax.swing.JComboBox<String> jComboBoxGuia;
-    public com.toedter.calendar.JDateChooser jDateChooserFecha;
     public javax.swing.JLabel jLabelAventura;
-    private javax.swing.JLabel jLabelCapacidad;
-    private javax.swing.JLabel jLabelFecha;
-    private javax.swing.JLabel jLabelGuia;
-    private javax.swing.JLabel jLabelHora;
     private javax.swing.JScrollPane jScrollPane1;
     public javax.swing.JTable jTableTurnos;
-    public javax.swing.JTextField jTextFieldCapacidad;
-    public javax.swing.JTextField jTextFieldHora;
     // End of variables declaration//GEN-END:variables
 }

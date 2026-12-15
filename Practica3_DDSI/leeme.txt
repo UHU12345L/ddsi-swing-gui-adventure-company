@@ -1,0 +1,20 @@
+HUELVA SIN LIMITES - Practica 3 DDSI (curso 2026/27)
+Autora: Laura Mata Muffak
+
+REQUISITOS
+ - JDK 26 y NetBeans (proyecto Maven: se abre y compila tal cual, las dependencias estan en pom.xml).
+ - Base de datos MariaDB de la asignatura (172.18.1.241:3306). Desde fuera de la UHU hace falta la VPN.
+
+EJECUCION
+ - Clase principal: Aplicacion.Pr3_2627 (boton Run de NetBeans).
+ - En la ventana de conexion se escribe el usuario y la contrasena de MariaDB.
+   Funciona con cualquier usuario: la base de datos usada es la que se llama igual que el usuario.
+ - hibernate.cfg.xml no guarda ningun usuario ni contrasena.
+
+CONTENIDO DEL ZIP
+ - src/ y pom.xml: codigo fuente del proyecto.
+ - javadoc/: documentacion Javadoc generada (abrir javadoc/index.html).
+
+MENU
+ Inicio | Aventuras (filtro de busqueda, CRUD y turnos) | Clientes | Guias |
+ Utilidades (Reservas, Estadisticas de ocupacion) | Salir

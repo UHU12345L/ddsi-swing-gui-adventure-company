@@ -54,13 +54,38 @@
         </Menu>
         <Menu class="javax.swing.JMenu" name="Guias">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Guias"/>
+            <Property name="text" type="java.lang.String" value="Gu&#xed;as"/>
           </Properties>
           <SubComponents>
             <MenuItem class="javax.swing.JMenuItem" name="jMenuItemGestionGuias">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Gesti&#xf3;n de Gu&#xed;as"/>
                 <Property name="actionCommand" type="java.lang.String" value="GestionGuias"/>
+              </Properties>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="1"/>
+              </AuxValues>
+            </MenuItem>
+          </SubComponents>
+        </Menu>
+        <Menu class="javax.swing.JMenu" name="Utilidades">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Utilidades"/>
+          </Properties>
+          <SubComponents>
+            <MenuItem class="javax.swing.JMenuItem" name="jMenuItemReservas">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Reservas"/>
+                <Property name="actionCommand" type="java.lang.String" value="GestionReservas"/>
+              </Properties>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="1"/>
+              </AuxValues>
+            </MenuItem>
+            <MenuItem class="javax.swing.JMenuItem" name="jMenuItemEstadisticas">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Estad&#xed;sticas de ocupaci&#xf3;n"/>
+                <Property name="actionCommand" type="java.lang.String" value="EstadisticasOcupacion"/>
               </Properties>
               <AuxValues>
                 <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="1"/>
@@ -77,22 +102,6 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Salir de la Aplicaci&#xf3;n"/>
                 <Property name="actionCommand" type="java.lang.String" value="SalirAplicacion"/>
-              </Properties>
-              <AuxValues>
-                <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="1"/>
-              </AuxValues>
-            </MenuItem>
-          </SubComponents>
-        </Menu>
-        <Menu class="javax.swing.JMenu" name="jMenu1">
-          <Properties>
-            <Property name="text" type="java.lang.String" value="Utilidades"/>
-          </Properties>
-          <SubComponents>
-            <MenuItem class="javax.swing.JMenuItem" name="jMenuItemReservas">
-              <Properties>
-                <Property name="text" type="java.lang.String" value="Reservas"/>
-                <Property name="actionCommand" type="java.lang.String" value="GestionReservas"/>
               </Properties>
               <AuxValues>
                 <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="1"/>

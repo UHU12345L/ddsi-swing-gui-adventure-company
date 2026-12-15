@@ -13,6 +13,31 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import org.hibernate.SessionFactory;
 
+/**
+ * Controlador de la ventana principal: crea el resto de controladores, el CardLayout de paneles
+ * y atiende el menú (Inicio, Aventuras, Clientes, Guías, Utilidades, Salir).
+ *
+ * ===================== RECETA EXAMEN: nuevo menú "Ampliación" con 2 diálogos =====================
+ *  1) VistaPrincipal (Design): arrastrar un JMenu a la barra (texto "Ampliación") y dentro 2 JMenuItem.
+ *     A cada JMenuItem: text, actionCommand (p. ej. "Ampliacion1") y en Code > Variable Modifiers: public.
+ *     El orden de los menús se cambia arrastrándolos en el Navigator.
+ *  2) Vista: copiar/pegar el JDialog más parecido y renombrarlo (Refactor > Rename):
+ *       - labels con datos   -> VistaEstadisticas
+ *       - tabla              -> VistaTurnos / VistaReservas (+ copiar su GestionTablasXxx)
+ *       - formulario + botón -> VistaCRUDTurno
+ *  3) Controlador: copiar ControladorEstadisticas (labels) o ControladorTurno (tabla) y renombrar.
+ *  4) Aquí: atributo + new en el constructor + addActionListener + case (buscar "PARA AÑADIR").
+ *  5) DAO: copiar una consulta parecida (filtraAventuras = WHERE + ORDER BY; turnosDeAventura = SQL nativa).
+ *  6) "Capturar excepción si el código no existe": find devuelve null -> if (x == null) mensaje;
+ *     getSingleResult lanza NoResultException -> catch (jakarta.persistence.NoResultException ex).
+ *  7) Otras operaciones típicas:
+ *     - Intercambiar un dato entre dos registros (p. ej. la hora de dos turnos): buscar los dos por id,
+ *       guardar uno en una variable auxiliar, hacer los dos set y tr.commit() (Hibernate guarda los cambios).
+ *     - Mostrar ordenado: ORDER BY en la consulta del DAO (ASC / DESC).
+ *     - Contar / sumar: recorrer la colección (ver ControladorEstadisticas) o SELECT COUNT / SUM en el DAO.
+ *     - Número a texto para un label: String.valueOf(n). Texto a número: Integer.parseInt(texto) dentro de try/catch.
+ * ================================================================================================
+ */
 public class ControladorPrincipal implements ActionListener {
 
     private final SessionFactory sessionFactory;
@@ -26,7 +51,9 @@ public class ControladorPrincipal implements ActionListener {
     private final ControladorCliente controladorCliente;
     private final ControladorGuia controladorGuia;
     private final ControladorAventura controladorAventura;
-    private final ControladorReserva controladorReserva; 
+    private final ControladorReserva controladorReserva;
+    private final ControladorEstadisticas controladorEstadisticas;
+    // PARA AÑADIR (1/4): private final ControladorAmpliacion1 controladorAmpliacion1;
 
     /**
      * Crea la ventana principal con sus paneles y la muestra.
@@ -45,6 +72,8 @@ public class ControladorPrincipal implements ActionListener {
         controladorGuia = new ControladorGuia(sessionFactory, vGuia);
         controladorAventura = new ControladorAventura(sessionFactory, vAventura);
         controladorReserva = new ControladorReserva(sessionFactory);   // su propio JDialog, sin panel
+        controladorEstadisticas = new ControladorEstadisticas(sessionFactory);   // JDialog de Utilidades
+        // PARA AÑADIR (2/4): controladorAmpliacion1 = new ControladorAmpliacion1(sessionFactory);
 
         // CardLayout: los paneles, como cartas, en la misma zona de la ventana
         cardLayout = new CardLayout();
@@ -72,7 +101,9 @@ public class ControladorPrincipal implements ActionListener {
         vPrincipal.jMenuItemGestionGuias.addActionListener(this);
         vPrincipal.jMenuItemSalirAplicacion.addActionListener(this);
         vPrincipal.jMenuItemReservas.addActionListener(this);
-        
+        vPrincipal.jMenuItemEstadisticas.addActionListener(this);
+        // PARA AÑADIR (3/4): vPrincipal.jMenuItemAmpliacion1.addActionListener(this);
+
         // La X de la ventana hace lo mismo que el menú Salir
         vPrincipal.addWindowListener(new WindowAdapter() {
             @Override
@@ -101,8 +132,12 @@ public class ControladorPrincipal implements ActionListener {
                 muestraPanel("Guias");
                 break;
             case "GestionReservas":
-                 controladorReserva.gestionaReservas();   // abre el JDialog modal de reservas
-                 break;
+                controladorReserva.gestionaReservas();   // abre el JDialog modal de reservas
+                break;
+            case "EstadisticasOcupacion":
+                controladorEstadisticas.gestionaEstadisticas();   // abre el JDialog de estadísticas
+                break;
+            // PARA AÑADIR (4/4): case "Ampliacion1": controladorAmpliacion1.gestionaAmpliacion1(); break;
             case "SalirAplicacion":
                 salirAplicacion();
                 break;

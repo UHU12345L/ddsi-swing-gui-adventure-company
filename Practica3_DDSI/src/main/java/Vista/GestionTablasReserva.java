@@ -6,8 +6,6 @@ import java.util.List;
 import javax.swing.JTable;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.table.TableColumn;
-import javax.swing.table.TableColumnModel;
 
 /**
  * Clase de utilidad con los métodos que gestionan la tabla (JTable) de reservas.
@@ -16,6 +14,7 @@ import javax.swing.table.TableColumnModel;
 public class GestionTablasReserva {
 
     private static DefaultTableModel modeloTablaReservas;
+    private static JTable tablaReservas;   // la tabla de la vista (para ajustar el ancho de sus columnas)
 
     // Formato con el que se muestra la fecha y hora de la reserva
     private static final DateTimeFormatter FORMATO_FECHA_HORA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
@@ -28,24 +27,19 @@ public class GestionTablasReserva {
             }
         };
         vReservas.jTableReservas.setModel(modeloTablaReservas);
+        tablaReservas = vReservas.jTableReservas;   // se guarda la tabla para ajustar sus columnas al rellenarla
     }
 
     public static void dibujarTablaReservas(VistaReservas vReservas) {
         String[] columnasTabla = {"Reserva", "Cliente", "Nombre", "Fecha de reserva", "Importe", "Estado", "Valoración"};
         modeloTablaReservas.setColumnIdentifiers(columnasTabla);
 
-        vReservas.jTableReservas.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
+        // AUTO_RESIZE_OFF: cada columna con su ancho; si no caben, sale barra horizontal (sin "...")
+        vReservas.jTableReservas.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
         vReservas.jTableReservas.getTableHeader().setResizingAllowed(false);
         vReservas.jTableReservas.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-        int[] anchuras = {70, 70, 200, 120, 80, 100, 80};
-        TableColumnModel modeloColumna = vReservas.jTableReservas.getColumnModel();
-        for (int i = 0; i < anchuras.length; i++) {
-            TableColumn columna = modeloColumna.getColumn(i);
-            int ancho = anchuras[i];
-            columna.setMinWidth(ancho);
-            columna.setPreferredWidth(ancho);
-        }
+        // Los anchos los calcula UtilTablas.ajustarColumnas al rellenar la tabla
     }
 
     public static void vaciarTablaReservas() {
@@ -70,5 +64,6 @@ public class GestionTablasReserva {
             fila[6] = r.getValoracion();                                  // Short: si es null, la celda sale vacía
             modeloTablaReservas.addRow(fila);
         }
+        UtilTablas.ajustarColumnas(tablaReservas);   // ancho de cada columna = su dato más largo
     }
 }

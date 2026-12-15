@@ -21,6 +21,13 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 
 /**
+ * Controlador del panel "Gestión de Aventuras": tabla, filtro de búsqueda y CRUD (Nuevo/Baja/Modificar).
+ * También abre la gestión de turnos de la aventura seleccionada (ControladorTurno).
+ *
+ * EXAMEN - dónde tocar:
+ *  - Nuevo botón en el panel  -> addListeners() + case en actionPerformed() + método privado.
+ *  - Otro criterio de filtro   -> añadir el texto al combo (VistaGestionAventuras) y un else if en AventuraDAO.filtraAventuras.
+ *  - Mostrar otra columna      -> GestionTablasAventura (columnasTabla + fila[i]).
  *
  * @author Laura
  */
@@ -34,6 +41,10 @@ public class ControladorAventura implements ActionListener {
     private final VistaCRUDAventura vCRUDAventura;
     private final ControladorTurno controladorTurno;   // gestiona el diálogo de turnos
     private String operacion;                          // "Nuevo" o "Modificar"
+
+    // Filtro activo de la tabla: si campoFiltro es null se muestran todas las aventuras
+    private String campoFiltro = null;   // "Nombre", "Tipo", "Dificultad" o "Precio máximo"
+    private String valorFiltro = null;   // texto que ha escrito el usuario
 
     ControladorAventura(SessionFactory sessionFactory, VistaGestionAventuras vAventuras) {
         this.sessionFactory = sessionFactory;
@@ -73,6 +84,8 @@ public class ControladorAventura implements ActionListener {
         vAventuras.jButtonBajaAventura.addActionListener(this);
         vAventuras.jButtonModificarAventura.addActionListener(this);
         vAventuras.jButtonGestionTurnos.addActionListener(this);
+        vAventuras.jButtonFiltrar.addActionListener(this);
+        vAventuras.jButtonQuitarFiltro.addActionListener(this);
         vCRUDAventura.jButtonAceptar.addActionListener(this);
         vCRUDAventura.jButtonCancelar.addActionListener(this);
     }
@@ -92,6 +105,12 @@ public class ControladorAventura implements ActionListener {
             case "GestionTurnos":
                 gestionTurnos();
                 break;
+            case "FiltrarAventuras":
+                filtrarAventuras();
+                break;
+            case "QuitarFiltroAventuras":
+                quitarFiltro();
+                break;
             case "AceptarAventura":
                 aceptarAventura();
                 break;
@@ -106,15 +125,27 @@ public class ControladorAventura implements ActionListener {
         refrescaTablaAventuras();
     }
 
-    private void refrescaTablaAventuras() {
+    /**
+     * Vuelve a leer las aventuras de la BD y las pinta en la tabla.
+     * Si hay un filtro activo se respeta (así tras Nuevo/Modificar no se pierde el filtro).
+     * @return número de aventuras mostradas
+     */
+    private int refrescaTablaAventuras() {
+        int total = 0;
         Session sesion = null;
         Transaction tr = null;
         try {
             sesion = sessionFactory.openSession();
             tr = sesion.beginTransaction();
-            List<Aventura> lAventuras = aventuraDAO.listaAventuras(sesion);
+            List<Aventura> lAventuras;
+            if (campoFiltro == null) {
+                lAventuras = aventuraDAO.listaAventuras(sesion);                              // todas
+            } else {
+                lAventuras = aventuraDAO.filtraAventuras(sesion, campoFiltro, valorFiltro);   // filtradas
+            }
             GestionTablasAventura.vaciarTablaAventuras();
             GestionTablasAventura.rellenarTablaAventuras(lAventuras);
+            total = lAventuras.size();
             tr.commit();
         } catch (Exception ex) {
             if (tr != null && tr.isActive()) {
@@ -126,7 +157,55 @@ public class ControladorAventura implements ActionListener {
                 sesion.close();
             }
         }
+        return total;
     }
+
+    // ===================== FILTRO DE BÚSQUEDA (requisito nuevo del enunciado) =====================
+    // EXAMEN: plantilla para "filtrar por X y mostrar ordenado":
+    //   1) leer el criterio de la vista y validarlo (vacío, número...)
+    //   2) consulta en el DAO con WHERE ... ORDER BY ...
+    //   3) vaciar + rellenar la tabla (GestionTablas) y avisar si no sale nada
+
+    /**
+     * Botón "Filtrar": muestra solo las aventuras que cumplen el criterio elegido en el combo.
+     */
+    private void filtrarAventuras() {
+        String campo = (String) vAventuras.jComboBoxCampoFiltro.getSelectedItem();
+        String valor = vAventuras.jTextFieldValorFiltro.getText().trim();
+
+        if (valor.isEmpty()) {
+            vistaMensajes.Mensaje(null, "Escriba un valor para buscar", "AVISO", "error");
+            return;
+        }
+        if (campo.equals("Precio máximo")) {
+            try {
+                new java.math.BigDecimal(valor.replace(",", "."));   // solo se comprueba que es un número
+            } catch (NumberFormatException ex) {
+                vistaMensajes.Mensaje(null, "El precio máximo debe ser un número (p. ej. 40 o 39,50)", "AVISO", "error");
+                return;
+            }
+        }
+
+        campoFiltro = campo;   // se guarda el filtro para que refrescaTablaAventuras lo use
+        valorFiltro = valor;
+        int total = refrescaTablaAventuras();
+        if (total == 0) {
+            vistaMensajes.Mensaje(null, "No hay aventuras con " + campo + " = " + valor, "AVISO", "info");
+        }
+    }
+
+    /**
+     * Botón "Quitar filtro": vuelve a mostrar todas las aventuras.
+     */
+    private void quitarFiltro() {
+        campoFiltro = null;
+        valorFiltro = null;
+        vAventuras.jTextFieldValorFiltro.setText("");
+        vAventuras.jComboBoxCampoFiltro.setSelectedIndex(0);
+        refrescaTablaAventuras();
+    }
+
+    // ===================== CRUD DE AVENTURAS =====================
 
     private void nuevaAventura() {
         String idAventura = null;

@@ -128,7 +128,9 @@ public class Turno implements Serializable {
     @Override
     public int hashCode() {
         int hash = 0;
-        hash += (idTurno != null ? idTurno.hashCode() : 0);
+        if (idTurno != null) {
+            hash += idTurno.hashCode();
+        }
         return hash;
     }
 

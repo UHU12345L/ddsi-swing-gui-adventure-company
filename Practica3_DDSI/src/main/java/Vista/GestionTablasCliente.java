@@ -6,8 +6,6 @@ import java.util.List;
 import javax.swing.JTable;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.table.TableColumn;
-import javax.swing.table.TableColumnModel;
 
 /**
  * Clase de utilidad con los métodos que gestionan la tabla (JTable) de clientes.
@@ -17,6 +15,7 @@ public class GestionTablasCliente {
 
     // El modelo guarda los datos de la tabla; al cambiarlo, la tabla se actualiza sola
     private static DefaultTableModel modeloTablaClientes;
+    private static JTable tablaClientes;   // la tabla de la vista (para ajustar el ancho de sus columnas)
 
     // Formato con el que se muestra la fecha de nacimiento en la tabla
     private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -34,6 +33,7 @@ public class GestionTablasCliente {
             }
         };
         vClientes.jTableClientes.setModel(modeloTablaClientes);    // se enlazan tabla y modelo
+        tablaClientes = vClientes.jTableClientes;   // se guarda la tabla para ajustar sus columnas al rellenarla
     }
 
     /**
@@ -45,22 +45,14 @@ public class GestionTablasCliente {
             "Fecha de Nacimiento", "Email", "Idioma", "Categoría"};
         modeloTablaClientes.setColumnIdentifiers(columnasTabla);   // nombres de las cabeceras (lo hace el modelo)
 
-        // Ajusta el ancho de las columnas al JTable cuando el tamaño es algo menor
-        vClientes.jTableClientes.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
+        // AUTO_RESIZE_OFF: cada columna con su ancho; si no caben, sale barra horizontal (sin "...")
+        vClientes.jTableClientes.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
         // Evita que el usuario cambie el ancho de las columnas con el ratón
         vClientes.jTableClientes.getTableHeader().setResizingAllowed(false);
         // Solo se puede seleccionar un cliente cada vez
         vClientes.jTableClientes.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-        int[] anchuras = {60, 110, 170, 100, 130, 230, 60, 100};
-        // Se obtiene el modelo de columnas del JTable (lo hace la tabla, no el modelo de datos)
-        TableColumnModel modeloColumna = vClientes.jTableClientes.getColumnModel();
-        for (int i = 0; i < anchuras.length; i++) {
-            TableColumn columna = modeloColumna.getColumn(i);   // columna en la posición i
-            int ancho = anchuras[i];
-            columna.setMinWidth(ancho);         // ancho mínimo: la columna nunca será menor
-            columna.setPreferredWidth(ancho);   // ancho preferido: el que intentará mantener
-        }
+        // Los anchos los calcula UtilTablas.ajustarColumnas al rellenar la tabla
     }
 
     /**
@@ -93,5 +85,6 @@ public class GestionTablasCliente {
             fila[7] = c.getCategoria();
             modeloTablaClientes.addRow(fila);   // addRow copia los valores, así que se puede reutilizar fila
         }
+        UtilTablas.ajustarColumnas(tablaClientes);   // ancho de cada columna = su dato más largo
     }
 }

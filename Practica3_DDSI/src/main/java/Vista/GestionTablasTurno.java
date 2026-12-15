@@ -6,8 +6,6 @@ import java.util.List;
 import javax.swing.JTable;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.table.TableColumn;
-import javax.swing.table.TableColumnModel;
 
 /**
  * Métodos que gestionan la tabla (JTable) de turnos.
@@ -16,6 +14,7 @@ import javax.swing.table.TableColumnModel;
 public class GestionTablasTurno {
 
     private static DefaultTableModel modeloTablaTurnos;
+    private static JTable tablaTurnos;   // la tabla de la vista (para ajustar el ancho de sus columnas)
 
     // Formato con el que se muestra la fecha y hora del turno
     private static final DateTimeFormatter FORMATO_FECHA_HORA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
@@ -28,24 +27,19 @@ public class GestionTablasTurno {
             }
         };
         vTurnos.jTableTurnos.setModel(modeloTablaTurnos);
+        tablaTurnos = vTurnos.jTableTurnos;   // se guarda la tabla para ajustar sus columnas al rellenarla
     }
 
     public static void dibujarTablaTurnos(VistaTurnos vTurnos) {
         String[] columnasTabla = {"Turno", "Fecha y hora", "Capacidad", "Guía", "Reservas"};
         modeloTablaTurnos.setColumnIdentifiers(columnasTabla);
 
-        vTurnos.jTableTurnos.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
+        // AUTO_RESIZE_OFF: cada columna con su ancho; si no caben, sale barra horizontal (sin "...")
+        vTurnos.jTableTurnos.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
         vTurnos.jTableTurnos.getTableHeader().setResizingAllowed(false);
         vTurnos.jTableTurnos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-        int[] anchuras = {60, 120, 70, 200, 70};
-        TableColumnModel modeloColumna = vTurnos.jTableTurnos.getColumnModel();
-        for (int i = 0; i < anchuras.length; i++) {
-            TableColumn columna = modeloColumna.getColumn(i);
-            int ancho = anchuras[i];
-            columna.setMinWidth(ancho);
-            columna.setPreferredWidth(ancho);
-        }
+        // Los anchos los calcula UtilTablas.ajustarColumnas al rellenar la tabla
     }
 
     public static void vaciarTablaTurnos() {
@@ -68,5 +62,6 @@ public class GestionTablasTurno {
             fila[4] = t.getReservas().size();   // nº de reservas: si es > 0 el turno no se puede borrar
             modeloTablaTurnos.addRow(fila);
         }
+        UtilTablas.ajustarColumnas(tablaTurnos);   // ancho de cada columna = su dato más largo
     }
 }
